@@ -8,9 +8,17 @@
     "workspaceMount": "source=${localWorkspaceFolder},target=/zenn-workspace,type=bind",
     // Dockerfile の CMD (zenn preview) をそのまま動かす
     "overrideCommand": false,
+    // ツール類のインストールは Dockerfile ではなく features で行う
     "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            // package.json の engines.node に合わせる
+            "version": "26",
+            "pnpmVersion": "none"
+        },
         "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
     },
+    // ベースイメージ既定の vscode ユーザーではなく root で接続する (/root/.claude のマウント先と合わせる)
+    "remoteUser": "root",
     // ホストの Claude Code 設定 (settings.json / ログイン情報 / CLAUDE.md / skills など) を引き継ぐ
     "mounts": [
         "source=${localEnv:HOME}/.claude,target=/root/.claude,type=bind",
