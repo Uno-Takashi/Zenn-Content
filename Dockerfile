@@ -1,4 +1,5 @@
-FROM node:26
+# Node.js などのツールは .devcontainer/devcontainer.json の features でインストールする
+FROM mcr.microsoft.com/devcontainers/base:bookworm
 
 WORKDIR /zenn-workspace
 
