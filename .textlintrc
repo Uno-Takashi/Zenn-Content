@@ -11,7 +11,24 @@
         "max": 5
       },
       "max": 150,
-      "no-exclamation-question-mark": false
+      "no-exclamation-question-mark": false,
+      "ja-unnatural-alphabet": {
+        "allow": [
+          "a",
+          "i",
+          "u",
+          "e",
+          "o",
+          "n",
+          "/[A-Z]/",
+          "dアニメストア"
+        ]
+      },
+      "ja-no-mixed-period": {
+        "allowPeriodMarks": [
+          ":::"
+        ]
+      }
     }
   }
 }
