@@ -27,6 +27,7 @@
     "textlint-rule-preset-ja-technical-writing": "^12.1.0",
     "textlint-rule-spellcheck-tech-word": "^5.0.0"
   },
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=26"
   }
