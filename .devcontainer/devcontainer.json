@@ -8,6 +8,14 @@
     "workspaceMount": "source=${localWorkspaceFolder},target=/zenn-workspace,type=bind",
     // Dockerfile の CMD (zenn preview) をそのまま動かす
     "overrideCommand": false,
+    "features": {
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+    },
+    // ホストの Claude Code 設定 (settings.json / ログイン情報 / CLAUDE.md / skills など) を引き継ぐ
+    "mounts": [
+        "source=${localEnv:HOME}/.claude,target=/root/.claude,type=bind",
+        "source=${localEnv:HOME}/.claude.json,target=/root/.claude.json,type=bind"
+    ],
     "forwardPorts": [8000],
     "portsAttributes": {
         "8000": {
