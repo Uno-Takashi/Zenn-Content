@@ -1,4 +1,5 @@
-npm init --yes
-npm install zenn-cli 
+#!/bin/sh
+set -eu
 
-npx zenn preview
+npm ci
+exec npx zenn preview --port 8000

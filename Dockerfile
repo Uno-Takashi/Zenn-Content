@@ -1,9 +1,6 @@
-FROM node:23.0 
+FROM node:26
 
-WORKDIR /zenn-workspace/
+WORKDIR /zenn-workspace
 
-RUN npm install -g \
-    textlint \
-    textlint-rule-preset-ja-spacing \
-    textlint-rule-preset-ja-technical-writing \
-    textlint-rule-spellcheck-tech-word
+# devcontainer 起動時にプレビューサーバーを常駐させる
+CMD ["sh", "entrypoint.sh"]
