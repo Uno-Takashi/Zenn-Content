@@ -1,26 +1,41 @@
 {
     "name": "Zenn Content",
-    "dockerComposeFile": "../docker-compose.yml",
-    "service": "zenn-server",
-    "workspaceFolder": "/zenn-workspace",
-    "settings": {
-        "editor.guides.bracketPairs": true,
-        "editor.bracketPairColorization.enabled": true,
-        "markdown-preview-enhanced.previewTheme": "github-dark.css",
-        "markdownlint.run": "onSave",
-        "[json]": {
-            "editor.formatOnSave": true,   
-        },
-        "[markdown]": {
-            "editor.formatOnSave": true,   
-        },
-        "textlint.autoFixOnSave": true
+    "build": {
+        "dockerfile": "../Dockerfile",
+        "context": ".."
     },
-    "extensions": [
-		"ms-azuretools.vscode-docker",
-		"njpwerner.autodocstring",
-		"davidanson.vscode-markdownlint",
-		"shd101wyy.markdown-preview-enhanced",
-		"taichi.vscode-textlint"
-	],
+    "workspaceFolder": "/zenn-workspace",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/zenn-workspace,type=bind",
+    // Dockerfile の CMD (zenn preview) をそのまま動かす
+    "overrideCommand": false,
+    "forwardPorts": [8000],
+    "portsAttributes": {
+        "8000": {
+            "label": "Zenn Preview",
+            "onAutoForward": "notify"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "editor.guides.bracketPairs": true,
+                "editor.bracketPairColorization.enabled": true,
+                "markdown-preview-enhanced.previewTheme": "github-dark.css",
+                "markdownlint.run": "onSave",
+                "[json]": {
+                    "editor.formatOnSave": true
+                },
+                "[markdown]": {
+                    "editor.formatOnSave": true
+                },
+                "textlint.autoFixOnSave": true
+            },
+            "extensions": [
+                "njpwerner.autodocstring",
+                "davidanson.vscode-markdownlint",
+                "shd101wyy.markdown-preview-enhanced",
+                "3w36zj6.textlint"
+            ]
+        }
+    }
 }
