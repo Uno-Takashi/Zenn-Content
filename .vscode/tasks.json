@@ -5,11 +5,7 @@
             "label": "Create Article",
             "detail": "記事を作成します。",
             "type": "shell", 
-            "command": "npx", 
-            "args": [ 
-                "zenn",
-                "new:article"
-            ],
+            "command": "sh .vscode/zenn.sh new:article",
             "group": "build", 
             "presentation": {
                 "reveal": "always",
@@ -22,11 +18,7 @@
             "label": "Create Book",
             "detail": "本を作成します。",
             "type": "shell", 
-            "command": "npx", 
-            "args": [ 
-                "zenn",
-                "new:book"
-            ],
+            "command": "sh .vscode/zenn.sh new:book",
             "group": "build", 
             "presentation": {
                 "reveal": "always",
