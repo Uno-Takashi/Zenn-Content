@@ -10,7 +10,7 @@
     "overrideCommand": false,
     // ツール類のインストールは Dockerfile ではなく features で行う
     "features": {
-        "ghcr.io/devcontainers/features/node:1": {
+        "ghcr.io/devcontainers/features/node:2": {
             // package.json の engines.node に合わせる
             "version": "26",
             "pnpmVersion": "none"
